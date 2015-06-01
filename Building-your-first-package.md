@@ -32,6 +32,10 @@ In our current directory, we should have the following structure:
 
 ```
 .
+├── contrib
+│   ├── nsqadmin.conf.example
+│   ├── nsqd.conf.example
+│   └── nsqlookupd.conf.example
 ├── nsq-0.3.5.darwin-amd64.go1.4.2
 │   └── bin
 │       ├── nsq_pubsub
@@ -46,6 +50,8 @@ In our current directory, we should have the following structure:
 │       └── to_nsq
 └── nsq-0.3.5.darwin-amd64.go1.4.2.tar.gz
 ```
+
+Note that the `contrib` directory, and all of the files in it, are not a part of the binary distribution of NSQ; they are just files put here to illustrate the use of the `resources` option in the `metadata.json` file, described below.
 
 # Step 2: Writing a metadata file
 
@@ -72,12 +78,13 @@ To build a package with the `pm build` command, we need to create a `metadata.js
 		"nsq-0.3.5.darwin-amd64.go1.4.2/bin/nsqlookupd",
 		"nsq-0.3.5.darwin-amd64.go1.4.2/bin/to_nsq"
 	],
-	"resources": {},
-	"checksums": []
+	"resources": {
+		"contrib": ["*.conf.example"]
+	}
 }
 ```
 
-`name` and `version` are pretty self-explanatory.
+`name`, `version`, and `description` are pretty self-explanatory.
 
 `architecture` is the CPU architecture the binaries in the package are intended for.
 
@@ -92,6 +99,14 @@ To build a package with the `pm build` command, we need to create a `metadata.js
 - plan9 (amd64, 386)
 - solaris (amd64)
 
+`maintainer` should hold the name of the package maintainer.
+
+`source_url` holds the URL to the sources of the application(s) in the package.
+
+`binaries` is a list of paths to the binary files for the package, relative to the `metadata.json` file.
+
+`resources` is a JSON object where each key is a directory, and the value is a list of globbing patterns. In the above example, all of the files that match `*.conf.json` in the `contrib` directory will be added to the package.
+
 > **NOTE**
 > 
 > Although `windows` is supported by Go, `pm` hasn't been tested on Windows, at all, and is not included
@@ -99,3 +114,13 @@ To build a package with the `pm build` command, we need to create a `metadata.js
 > 
 > Also, `pm` has not been tested on dragonfly, freebsd, netbsd, openbsd, plan9, or solaris; only linux, 
 > and darwin.
+
+# Step 3: Build!
+
+All that you need to do now, is run `pm build`:
+
+    $ pm build
+
+If everything went well, `pm` will not print any information to the screen. If you look at the contents of your directory now, you should see `nsq-0.3.5-darwin-amd64.tar.gz`!
+
+At this point, you can put your package on a networked filesystem (NFS, CIFS, etc.) or on an HTTP server, so it can be installed with the `pm install` command.
