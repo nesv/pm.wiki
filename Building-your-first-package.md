@@ -123,4 +123,8 @@ All that you need to do now, is run `pm build`:
 
 If everything went well, `pm` will not print any information to the screen. If you look at the contents of your directory now, you should see `nsq-0.3.5-darwin-amd64.tar.gz`!
 
+Should you want to specify the path to the `metadata.json` file - for whatever reason - you can do so with the `-m, --metadata` flag:
+
+    $ pm build --metadata=/path/to/my-metadata.json
+
 At this point, you can put your package on a networked filesystem (NFS, CIFS, etc.) or on an HTTP server, so it can be installed with the `pm install` command.
