@@ -4,3 +4,4 @@ Welcome to the pm wiki!
 
 - [Overview](Overview)
 - [Building your first package](Building your first package)
+- [Package hosting](Package hosting)
