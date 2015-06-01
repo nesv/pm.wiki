@@ -28,7 +28,7 @@ One thing that should never stand between you and the documentation for a comman
 Here is an example:
 
 ```
-$ bin/pm help install
+$ pm help install
 When a package URL is provided, the install command will fetch the remote
 package (unless the URL starts with "file://"), cache it, then extract the
 archive to $BASE_DIR/$NAME-$VERSION.
