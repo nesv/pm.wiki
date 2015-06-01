@@ -6,7 +6,7 @@ Welcome to the pm wiki!
 - [Installing packages](Installing packages)
 - [Listing packages](Listing packages)
 - [Package hosting](Package hosting)
-- [Packaging pm with pm](Packaging pm with pm]
+- [Packaging pm with pm](Packaging pm with pm)
 
 ## Overview
 
